@@ -36,7 +36,7 @@ app.get("/", (req, res) => {
 });
 
 // Valid Carrier Username List
-var carrierUns  = [];
+var carrierUns  = ['leon07695','Vibaya','vasyailya77','paoloheh','ronalynn','quackersjj25','yemmaur','azumi_hamilton','kdrlle','zagreeuhs','itsualt.','mrlaberboiii','Mdxes'];
 
 // ===========================
 //    APPS SCRIPT TRIGGER
