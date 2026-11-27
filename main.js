@@ -70,7 +70,7 @@ app.post("/trigger", async (req, res) => {
 
     // Assign Valid Carrier Usernames
     if (notifType === "newOrder") {
-      carrierUns = info.validUns ? info.validUns : ['leon07695','Vibaya','vasyailya77','paoloheh','ronalynn','quackersjj25','yemmaur','azumi_hamilton','kdrlle','zagreeuhs','itsualt.','mrlaberboiii'];
+      carrierUns = info.validUns || ['leon07695','Vibaya','vasyailya77','paoloheh','ronalynn','quackersjj25','yemmaur','azumi_hamilton','kdrlle','zagreeuhs','itsualt.','mrlaberboiii','Mdxes'];
       console.log(`Communicated Carrier UNs: ${carrierUns.length}`);
     }
 
@@ -128,7 +128,7 @@ client.on(Events.InteractionCreate, async (interaction) => {//"interactionCreate
 
     // Validate Username
     if (notifType == "new" && !carrierUns.includes(interaction.user.username)) {
-      console.log(`${interaction.user} is an invalid account (not registered as a carrier). ${carrierUns}`);
+      console.log(`${interaction.user} is an invalid account (not registered as a carrier). ${carrierUns.length}`);
       return await interaction.reply({
         content: "Your username is not registered in the CC system.",
         ephemeral: true,
