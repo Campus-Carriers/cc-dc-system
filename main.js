@@ -70,7 +70,7 @@ app.post("/trigger", async (req, res) => {
 
     // Assign Valid Carrier Usernames
     if (notifType === "newOrder") {
-      carrierUns = info.validUns;
+      carrierUns = info.validUns ? info.validUns : ['leon07695','Vibaya','vasyailya77','paoloheh','ronalynn','quackersjj25','yemmaur','azumi_hamilton','kdrlle','zagreeuhs','itsualt.'];
       console.log(`Communicated Carrier UNs: ${carrierUns.length}`);
     }
 
@@ -148,8 +148,6 @@ client.on(Events.InteractionCreate, async (interaction) => {//"interactionCreate
       firstClick.set(orderId, interaction.user.id);
       console.log(`Order ${orderId} first accepted by ${interaction.user.tag}`);
     }
-
-    // Check User Validity: Carrier Account
     
     // Acknowledge Button Click
     const opensModal =
