@@ -4,9 +4,9 @@ import {
   LabelBuilder,
 } from 'discord.js';
 
-export async function imagePrompt(orderId, interaction, notifType, title) {
+export async function imagePrompt(orderId, interaction, notifType, title, message) {
   const modal = new ModalBuilder()
-      .setCustomId(`${orderId}_${notifType}_imagePromptModal_${interaction.channel.id}`)
+      .setCustomId(`${orderId}_${notifType}_imagePromptModal_${interaction.channel.id}_${message.id}`)
       .setTitle(`Image Proof: ${title}`);
   
   const fileUpload = new FileUploadBuilder()
