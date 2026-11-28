@@ -53,7 +53,7 @@ _added <@&${'1567700287152717924'}>s to the thread._`,
                     data: {
                         timestamp: timeNow,
                         carrier: carrier.username,
-                        info: { messageId: message.id },
+                        info: { messageId: `${message.id}` },
                     }
                 };
                 await toSheets(payload);
