@@ -22,9 +22,9 @@ export function commands(channel, res, orderId, notifType, info) {
             ];
             sendMessage(channel, res, title, message, color, buttons);
         },
-        "getUns" : () =>  {
+        "getUns" : async () =>  {
             // Get New Order Message
-            message = channel.messages.fetch(info.body.messageId);
+            message = await channel.messages.fetch(info.body.messageId);
 
             // Send Interaction Notif
             console.log(`Carrier @${info.body.carrier} is on the way`);

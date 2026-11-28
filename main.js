@@ -104,7 +104,7 @@ app.post("/trigger", async (req, res) => {
 
 ////// SEND PROMPT - based on trigger notif type
     var action = commands(channel, res, orderId, notifType, info);
-    action();
+    await action();
   
   } catch (error) {
     console.error("Webhook error:", error);
