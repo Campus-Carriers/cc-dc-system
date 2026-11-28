@@ -37,7 +37,7 @@ export function commands(channel, res, orderId, notifType, info) {
             });
 
             // Create Private Thread with Carrier and EBs
-            const orderThread = channel.threads.create({
+            const orderThread = await channel.threads.create({
                                 name: `Order ${orderId} - ${info.body.carrier}`,
                                 type: ChannelType.PrivateThread,
             });
@@ -58,7 +58,7 @@ _added <@&${'1567700287152717924'}>s to the thread._`,
                     info: {},
                 }
             };
-            toSheets(payload);
+            await toSheets(payload);
         },
         "update_dispatched" : () => {
             title = "Order Update: Dispatch";
