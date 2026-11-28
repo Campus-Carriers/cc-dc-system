@@ -89,7 +89,7 @@ app.post("/trigger", async (req, res) => {
         success: false,
         error: "channelId is required",
       });
-    }
+    } else { console.log("no channelId"); }
 
     console.log(client.isReady() + ` ${channelId}`);
     let channel = await client.channels.fetch(channelId);
