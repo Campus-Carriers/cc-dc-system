@@ -75,13 +75,13 @@ app.post("/trigger", async (req, res) => {
     }
 
     // Validate Username
-    if (notifType == "new" && !carrierUns.includes(body.carrier)) {
-      console.log(`@${body.carrier} is an invalid account (not registered as a carrier). ${carrierUns.length}`);
+    if (notifType == "new" && !carrierUns.includes(info.body.carrier)) {
+      console.log(`@${info.body.carrier} is an invalid account (not registered as a carrier). ${carrierUns.length}`);
       return await channel.send({
         content: "Your username is not registered in the CC system.",
         ephemeral: true,
       });
-    } else { console.log(`@${body.carrier} is a valid carrier account!`); }
+    } else { console.log(`@${info.body.carrier} is a valid carrier account!`); }
 
     // Handle Channel ID Existence
     if (!channelId) { // || !message
