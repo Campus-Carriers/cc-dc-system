@@ -26,7 +26,7 @@ export function commands(channel, res, orderId, notifType, info, client) {
         },
         "getUns" : async () =>  {
             // Get New Order Message
-            message = await channel.messages.fetch(info.messageId);
+            message = await channel.messages.fetch(info.body.messageId);
             console.log({
                 messageId: message.id,
                 channelId: message.channelId,
