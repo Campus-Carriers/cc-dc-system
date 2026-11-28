@@ -53,7 +53,6 @@ _added <@&${'1567700287152717924'}>s to the thread._`,
                     data: {
                         timestamp: timeNow,
                         carrier: carrier.username,
-                        threadId: orderThread.id,
                         info: { interaction: interaction },
                     }
                 };
