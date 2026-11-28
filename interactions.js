@@ -348,7 +348,7 @@ Order Price ${submittedPrice}PHP`);
                 });*/
                 
                 // Image Prompt
-                await imagePrompt(orderId, interaction, notifType, "Order Delivery");
+                await imagePrompt(orderId, interaction, notifType, "Order Delivery", message);
             },
             "imagePromptModal" : async () => {
                 // Get Prev Message
