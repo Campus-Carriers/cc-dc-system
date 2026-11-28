@@ -52,7 +52,7 @@ _added <@&${'1567700287152717924'}>s to the thread._`,
                 action: notifType,
                 orderId: orderId,
                 data: {
-                    timestamp: timeNow,
+                    timestamp: Math.floor(Date.now() / 1000),
                     carrier: info.body.carrier,
                     threadId: orderThread.id,
                     info: {},
