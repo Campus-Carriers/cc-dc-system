@@ -24,7 +24,7 @@ export function commands(channel, res, orderId, notifType, info) {
         },
         "getUns" : () =>  {
             // Get New Order Message
-            message = channel.messages.fetch(info.messageId);
+            message = channel.messages.fetch(info.body.messageId);
 
             // Send Interaction Notif
             console.log(`Carrier @${info.body.carrier} is on the way`);
