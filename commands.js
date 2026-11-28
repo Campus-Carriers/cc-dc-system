@@ -22,6 +22,9 @@ export function commands(channel, res, orderId, notifType, info) {
             sendMessage(channel, res, title, message, color, buttons);
         },
         "getUns" : () =>  {
+            // Get New Order Message
+            message = channel.messages.fetch(info.messageId);
+            
             // Send Interaction Notif
             console.log(`Carrier ${carrier} is on the way`);
             interaction.editReply(`Errand ✅ Accepted by ${carrier}`);
@@ -50,7 +53,7 @@ _added <@&${'1567700287152717924'}>s to the thread._`,
                     timestamp: timeNow,
                     carrier: carrier.username,
                     threadId: orderThread.id,
-                    info: { interaction: interaction },
+                    info: {},
                 }
             };
             toSheets(payload);

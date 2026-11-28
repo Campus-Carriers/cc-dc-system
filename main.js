@@ -77,7 +77,7 @@ app.post("/trigger", async (req, res) => {
     // Validate Username
     if (notifType == "new" && !carrierUns.includes(body.carrier)) {
       console.log(`@${body.carrier} is an invalid account (not registered as a carrier). ${carrierUns.length}`);
-      return await (body.interaction).reply({
+      return await channel.send({
         content: "Your username is not registered in the CC system.",
         ephemeral: true,
       });
