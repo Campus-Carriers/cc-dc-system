@@ -10,7 +10,6 @@ import { remarksPrompt } from './prompt commands/remarksPrompt.js';
 import { toSheets } from './toSheets.js';
 import { time } from 'node:console';
 import { setTimeout } from 'node:timers/promises';
-import { ChannelType } from 'discord.js';
 
 export function interactions(notifType, buttonId, orderId, interaction, threadId, messageId, client) {
     // Get the Message Interacted With
