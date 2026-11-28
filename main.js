@@ -91,7 +91,7 @@ app.post("/trigger", async (req, res) => {
       });
     }
 
-    console.log(client.isReady());
+    console.log(client.isReady() + ` ${channelId}`);
     let channel = await client.channels.fetch(channelId);
 
     // Handle Channel Validity
