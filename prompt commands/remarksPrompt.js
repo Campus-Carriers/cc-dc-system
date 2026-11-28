@@ -5,10 +5,10 @@ import {
   LabelBuilder,  
 } from 'discord.js';
 
-export async function remarksPrompt(interaction, orderId) {
+export async function remarksPrompt(interaction, orderId, message) {
   try {
     const modal = new ModalBuilder()
-        .setCustomId(`${orderId}_remarksModal`)
+        .setCustomId(`${orderId}_remarksModal_${message.id}`)
         .setTitle("Customer and Carrier Remarks");
     
     const customerTextInput = new TextInputBuilder()

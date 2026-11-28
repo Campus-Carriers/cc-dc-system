@@ -403,12 +403,7 @@ Order Price ${submittedPrice}PHP`);
                 console.log("Showing Remarks Prompt");
 
                 // Show Surcharge Modal
-                await remarksPrompt(interaction, orderId);
-
-                /*// Disable button
-                await message.edit({
-                    components: newButtons(message, [0]),
-                });*/
+                await remarksPrompt(interaction, orderId, message);
             }
         },
         "remarksModal" : async () => {
