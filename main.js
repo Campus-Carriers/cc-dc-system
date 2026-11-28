@@ -123,8 +123,8 @@ client.on(Events.InteractionCreate, async (interaction) => {//"interactionCreate
     const custId = interaction.customId.split("_");
     const orderId = custId[0];
     const notifType = custId[1];
-    const buttonId = custId.length == 4 ? custId[2] : "none";
-    const threadId = custId.length == 4 ? custId[3] : custId[2];
+    const buttonId = custId.length >= 4 ? custId[2] : "none";
+    const threadId = custId.length >= 4 ? custId[3] : custId[2];
 
     // Validate Username
     if (notifType == "new" && !carrierUns.includes(interaction.user.username)) {
