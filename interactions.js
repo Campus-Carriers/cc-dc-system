@@ -405,13 +405,22 @@ Order Price ${submittedPrice}PHP`);
                 // Show Surcharge Modal
                 await remarksPrompt(interaction, orderId);
 
-                // Disable button
+                /*// Disable button
                 await message.edit({
                     components: newButtons(message, [0]),
-                });
+                });*/
             }
         },
         "remarksModal" : async () => {
+            // Get Prev Message
+            const prevMsg = await channel.messages.fetch(messageId);
+
+            // Disable Button/s of Prev Message
+            await prevMsg.edit({
+                components: newButtons(prevMsg, [0]),
+            });
+            
+            // Get Remarks
             console.log('In Remarks Modal');
             var customerRemarks = interaction.fields.getTextInputValue('customerRemarks');
             var carrierRemarks = interaction.fields.getTextInputValue('carrierRemarks');
