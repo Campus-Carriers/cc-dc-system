@@ -6,7 +6,7 @@ import { sendMessage } from './prompt commands/sendMessage.js';
 import { toSheets } from './toSheets.js';
 import { ChannelType } from 'discord.js';
 
-export function commands(channel, res, orderId, notifType, info) {
+export function commands(channel, res, orderId, notifType, info, client) {
     var message;
     var color = "#39adfb";
     var title;
