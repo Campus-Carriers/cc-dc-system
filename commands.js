@@ -48,7 +48,7 @@ _added <@&${'1567700287152717924'}>s to the thread._`,
             });
 
             // Send Info to Apps Script, Get Valid UNs for validation
-            payload = {
+            const payload = {
                 action: notifType,
                 orderId: orderId,
                 data: {
