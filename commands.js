@@ -1,6 +1,7 @@
 //////////////////////////////////////
 //// COMMANDS Handle Prompts Sent ////
 //////////////////////////////////////
+import { newButtons } from './prompt commands/newButtons.js';
 import { sendMessage } from './prompt commands/sendMessage.js';
 
 export function commands(channel, res, orderId, notifType, info) {
@@ -24,10 +25,10 @@ export function commands(channel, res, orderId, notifType, info) {
         "getUns" : () =>  {
             // Get New Order Message
             message = channel.messages.fetch(info.messageId);
-            
+
             // Send Interaction Notif
             console.log(`Carrier ${carrier} is on the way`);
-            interaction.editReply(`Errand ✅ Accepted by ${carrier}`);
+            channel.send(`Errand ✅ Accepted by ${carrier}`);
 
             // Disable Button/s
             message.edit({
@@ -35,7 +36,7 @@ export function commands(channel, res, orderId, notifType, info) {
             });
 
             // Create Private Thread with Carrier and EBs
-            const orderThread = interaction.channel.threads.create({
+            const orderThread = channel.threads.create({
                                 name: `Order ${orderId} - ${carrier.username}`,
                                 type: ChannelType.PrivateThread,
             });
