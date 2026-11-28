@@ -6,10 +6,10 @@ import {
   LabelBuilder,  
 } from 'discord.js';
 
-export async function pricePrompt(orderId, interaction, notifType, threadId) {
+export async function pricePrompt(orderId, interaction, notifType, threadId, message) {
   // Modal
   const modal = new ModalBuilder()
-      .setCustomId(`${orderId}_${notifType}_orderPriceModal_${threadId}`)
+      .setCustomId(`${orderId}_${notifType}_orderPriceModal_${threadId}_${message.id}`)
       .setTitle('Errand Accomplishment');
   
   // Image Input  

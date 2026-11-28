@@ -12,7 +12,7 @@ import { time } from 'node:console';
 import { setTimeout } from 'node:timers/promises';
 import { ChannelType } from 'discord.js';
 
-export function interactions(notifType, buttonId, orderId, interaction, threadId, client) {
+export function interactions(notifType, buttonId, orderId, interaction, threadId, messageId, client) {
     // Get the Message Interacted With
     const message = interaction.message;
     // Get the Channel to Send the Prompts to (should specify thread also eventually)
@@ -136,15 +136,23 @@ _added <@&${'1567700287152717924'}>s to the thread._`,
                 });
             },
             "confirm" : async () => {
-                // Disable Button/s
+                /*// Disable Button/s
                 await message.edit({
                     components: newButtons(message, [0,1,2,3]),
-                });
+                });*/
 
                 // Image & Price Prompt
                 await pricePrompt(orderId, interaction, notifType, threadId, message);
             },
             "orderPriceModal" : async () => {
+                // Get Prev Message
+                const prevMsg = await channel.messages.fetch(messageId);
+
+                // Disable Button/s of Prev Message
+                await message.edit({
+                    components: newButtons(prevMsg, [0,1,2,3]),
+                });
+
                 const imageProof = interaction.fields.getUploadedFiles('imageInput').first();
                 const submittedPrice = interaction.fields.getTextInputValue('orderPriceInput');
 

@@ -125,6 +125,7 @@ client.on(Events.InteractionCreate, async (interaction) => {//"interactionCreate
     const notifType = custId[1];
     const buttonId = custId.length >= 4 ? custId[2] : "none";
     const threadId = custId.length >= 4 ? custId[3] : custId[2];
+    const messageId = custId.length == 5 ? custId[4] : "none";
 
     // Validate Username
     if (notifType == "new" && !carrierUns.includes(interaction.user.username)) {
@@ -161,7 +162,7 @@ client.on(Events.InteractionCreate, async (interaction) => {//"interactionCreate
     }
 
 ////// ACT ON BUTTON CLICK - based on notif type
-    const interact = interactions(notifType, buttonId, orderId, interaction, threadId, client);
+    const interact = interactions(notifType, buttonId, orderId, interaction, threadId, messageId, client);
     await interact();
   } catch (error) {
     console.error("Button interaction error:", error);
