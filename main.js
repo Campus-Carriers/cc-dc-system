@@ -72,16 +72,18 @@ app.post("/trigger", async (req, res) => {
     if (notifType === "getUns") {
       carrierUns = info.validUns || ['leon07695','Vibaya','vasyailya77','paoloheh','ronalynn','quackersjj25','yemmaur','azumi_hamilton','kdrlle','zagreeuhs','itsualt.','mrlaberboiii','Mdxes'];
       console.log(`Communicated Carrier UNs: ${carrierUns.length}`);
-    }
 
-    // Validate Username
-    if (notifType == "new" && !carrierUns.includes(info.body.carrier)) {
-      console.log(`@${info.body.carrier} is an invalid account (not registered as a carrier). ${carrierUns.length}`);
-      return await channel.send({
-        content: "Your username is not registered in the CC system.",
-        ephemeral: true,
-      });
-    } else { console.log(`@${info.body.carrier} is a valid carrier account!`); }
+      // Get Carrier UN
+      let carrier = await client.users.fetch(info.carrierId);
+      // Validate Username
+      if (!carrierUns.includes(carrier.username)) {
+        console.log(`${carrier} is an invalid account (not registered as a carrier). ${carrierUns.length}`);
+        return await channel.send({
+          content: "Your username is not registered in the CC system.",
+          ephemeral: true,
+        });
+      } else { console.log(`${carrier} is a valid carrier account!`); }
+    }
 
     // Handle Channel ID Existence
     if (!channelId) { // || !message

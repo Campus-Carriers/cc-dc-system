@@ -26,11 +26,14 @@ export function commands(channel, res, orderId, notifType, info) {
         },
         "getUns" : async () =>  {
             // Get New Order Message
-            message = await channel.messages.fetch(info.body.messageId);
+            message = await channel.messages.fetch(info.messageId);
+
+            // Get Carrier
+            let carrier = await client.users.fetch(info.carrierId);
 
             // Send Interaction Notif
-            console.log(`Carrier @${info.body.carrier} is on the way`);
-            channel.send(`Errand ✅ Accepted by @${info.body.carrier}`);
+            console.log(`Carrier @${carrier} is on the way`);
+            channel.send(`Errand ✅ Accepted by ${carrier}`);
 
             // Disable Button/s
             message.edit({
@@ -39,11 +42,11 @@ export function commands(channel, res, orderId, notifType, info) {
 
             // Create Private Thread with Carrier and EBs
             const orderThread = await channel.threads.create({
-                                name: `Order ${orderId} - ${info.body.carrier}`,
+                                name: `Order ${orderId} - ${carrier}`,
                                 type: ChannelType.PrivateThread,
             });
             orderThread.send({
-                content: `Thank you @${info.body.carrier} for accepting the order! Fetching your customer order information...
+                content: `Thank you ${carrier} for accepting the order! Fetching your customer order information...
                     
 _added <@&${'1567700287152717924'}>s to the thread._`,
             });
@@ -54,7 +57,7 @@ _added <@&${'1567700287152717924'}>s to the thread._`,
                 orderId: orderId,
                 data: {
                     timestamp: Math.floor(Date.now() / 1000),
-                    carrier: info.body.carrier,
+                    carrier: carrier,
                     threadId: orderThread.id,
                     info: {},
                 }
