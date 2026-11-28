@@ -69,10 +69,19 @@ app.post("/trigger", async (req, res) => {
     console.log("Webhook data:", req.body);
 
     // Assign Valid Carrier Usernames
-    if (notifType === "newOrder") {
+    if (notifType === "getUns") {
       carrierUns = info.validUns || ['leon07695','Vibaya','vasyailya77','paoloheh','ronalynn','quackersjj25','yemmaur','azumi_hamilton','kdrlle','zagreeuhs','itsualt.','mrlaberboiii','Mdxes'];
       console.log(`Communicated Carrier UNs: ${carrierUns.length}`);
     }
+
+    // Validate Username
+    if (notifType == "new" && !carrierUns.includes(body.carrier)) {
+      console.log(`@${body.carrier} is an invalid account (not registered as a carrier). ${carrierUns.length}`);
+      return await (body.interaction).reply({
+        content: "Your username is not registered in the CC system.",
+        ephemeral: true,
+      });
+    } else { console.log(`@${body.carrier} is a valid carrier account!`); }
 
     // Handle Channel ID Existence
     if (!channelId) { // || !message
@@ -126,15 +135,6 @@ client.on(Events.InteractionCreate, async (interaction) => {//"interactionCreate
     const buttonId = custId.length >= 4 && notifType !== "remarksModal"? custId[2] : "none";
     const threadId = custId.length >= 4 ? custId[3] : (notifType !== "remarksModal" ? custId[2] : "none");
     const messageId = custId.length == 5 ? custId[4] : (notifType === "remarksModal" ? custId[2] : "none");
-
-    // Validate Username
-    if (notifType == "new" && !carrierUns.includes(interaction.user.username)) {
-      console.log(`${interaction.user} is an invalid account (not registered as a carrier). ${carrierUns.length}`);
-      return await interaction.reply({
-        content: "Your username is not registered in the CC system.",
-        ephemeral: true,
-      });
-    } else { console.log(`${interaction.user} is a valid carrier account!`); }
 
     // Only the first new-order Accept click claims the order.
     if (notifType === "new" && buttonId === "accept") {

@@ -19,7 +19,41 @@ export function commands(channel, res, orderId, notifType, info) {
                 [`${orderId}_new_accept_${channelId}`,"Accept","Success",false],
                 [`${orderId}_new_reject_${channelId}`,"Reject","Secondary",true],
             ];
-            sendMessage(channel, res, title, message, color, buttons);/**/
+            sendMessage(channel, res, title, message, color, buttons);
+        },
+        "getUns" : () =>  {
+            // Send Interaction Notif
+            console.log(`Carrier ${carrier} is on the way`);
+            interaction.editReply(`Errand ✅ Accepted by ${carrier}`);
+
+            // Disable Button/s
+            message.edit({
+                components: newButtons(message, [0,1]),
+            });
+
+            // Create Private Thread with Carrier and EBs
+            const orderThread = interaction.channel.threads.create({
+                                name: `Order ${orderId} - ${carrier.username}`,
+                                type: ChannelType.PrivateThread,
+            });
+            orderThread.send({
+                content: `Thank you ${carrier} for accepting the order! Fetching your customer order information...
+                    
+_added <@&${'1567700287152717924'}>s to the thread._`,
+            });
+
+            // Send Info to Apps Script, Get Valid UNs for validation
+            payload = {
+                action: notifType,
+                orderId: orderId,
+                data: {
+                    timestamp: timeNow,
+                    carrier: carrier.username,
+                    threadId: orderThread.id,
+                    info: { interaction: interaction },
+                }
+            };
+            toSheets(payload);
         },
         "update_dispatched" : () => {
             title = "Order Update: Dispatch";

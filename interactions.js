@@ -26,12 +26,11 @@ export function interactions(notifType, buttonId, orderId, interaction, threadId
     const interactions = {
         "new" : {
             "accept" : async () => {
-                // Send Interaction Notif
+                /*// Send Interaction Notif
                 console.log(`Carrier ${carrier} is on the way`);
                 await interaction.editReply(`Errand ✅ Accepted by ${carrier}`);
 
                 // Disable Button/s
-                // TODO: make limiter
                 await message.edit({
                 components: newButtons(message, [0,1]),
                 });
@@ -45,9 +44,9 @@ export function interactions(notifType, buttonId, orderId, interaction, threadId
                     content: `Thank you ${carrier} for accepting the order! Fetching your customer order information...
                     
 _added <@&${'1567700287152717924'}>s to the thread._`,
-                });//var userMessage =
+                });*/
 
-                // Send Info to Apps Script, Trigger Dispatch
+                // Send Info to Apps Script, Get Valid UNs for validation
                 payload = {
                     action: notifType,
                     orderId: orderId,
@@ -55,7 +54,7 @@ _added <@&${'1567700287152717924'}>s to the thread._`,
                         timestamp: timeNow,
                         carrier: carrier.username,
                         threadId: orderThread.id,
-                        info: {},
+                        info: { interaction: interaction },
                     }
                 };
                 await toSheets(payload);
