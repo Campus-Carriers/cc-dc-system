@@ -149,7 +149,7 @@ _added <@&${'1567700287152717924'}>s to the thread._`,
                 const prevMsg = await channel.messages.fetch(messageId);
 
                 // Disable Button/s of Prev Message
-                await message.edit({
+                await prevMsg.edit({
                     components: newButtons(prevMsg, [0,1,2,3]),
                 });
 
