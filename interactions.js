@@ -136,11 +136,6 @@ _added <@&${'1567700287152717924'}>s to the thread._`,
                 });
             },
             "confirm" : async () => {
-                /*// Disable Button/s
-                await message.edit({
-                    components: newButtons(message, [0,1,2,3]),
-                });*/
-
                 // Image & Price Prompt
                 await pricePrompt(orderId, interaction, notifType, threadId, message);
             },
@@ -209,11 +204,6 @@ Order Price ${submittedPrice}PHP`);
                 });
             },
             "confirm" : async () => {
-                /*// Disable Button/s
-                await message.edit({
-                    components: newButtons(message, [0,1,2,3]),
-                });*/
-                
                 // Image Prompt
                 await imagePrompt(orderId, interaction, notifType, " Delivery Location Arrival", message);
             },
@@ -342,11 +332,6 @@ Order Price ${submittedPrice}PHP`);
                 });
             },
             "confirm" : async () => {
-                /*// Disable Button/s
-                await message.edit({
-                    components: newButtons(message, [0,1,2]),
-                });*/
-                
                 // Image Prompt
                 await imagePrompt(orderId, interaction, notifType, "Order Delivery", message);
             },
