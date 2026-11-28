@@ -342,15 +342,24 @@ Order Price ${submittedPrice}PHP`);
                 });
             },
             "confirm" : async () => {
-                // Disable Button/s
+                /*// Disable Button/s
                 await message.edit({
                     components: newButtons(message, [0,1,2]),
-                });
+                });*/
                 
                 // Image Prompt
                 await imagePrompt(orderId, interaction, notifType, "Order Delivery");
             },
             "imagePromptModal" : async () => {
+                // Get Prev Message
+                const prevMsg = await channel.messages.fetch(messageId);
+
+                // Disable Button/s of Prev Message
+                await prevMsg.edit({
+                    components: newButtons(prevMsg, [0,1,2,3]),
+                });
+
+                // Get Image Proof
                 const imageProof = interaction.fields.getUploadedFiles('imageInput').first();
 
                 // Send Info to Apps Script (Image Proof), Trigger Customer Remarks
