@@ -25,26 +25,6 @@ export function interactions(notifType, buttonId, orderId, interaction, threadId
     const interactions = {
         "new" : {
             "accept" : async () => {
-                /*// Send Interaction Notif
-                console.log(`Carrier ${carrier} is on the way`);
-                await interaction.editReply(`Errand ✅ Accepted by ${carrier}`);
-
-                // Disable Button/s
-                await message.edit({
-                components: newButtons(message, [0,1]),
-                });
-
-                // Create Private Thread with Carrier and EBs
-                const orderThread = await interaction.channel.threads.create({
-                                    name: `Order ${orderId} - ${carrier.username}`,
-                                    type: ChannelType.PrivateThread,
-                });
-                await orderThread.send({
-                    content: `Thank you ${carrier} for accepting the order! Fetching your customer order information...
-                    
-_added <@&${'1567700287152717924'}>s to the thread._`,
-                });*/
-
                 // Send Info to Apps Script, Get Valid UNs for validation
                 payload = {
                     action: notifType,

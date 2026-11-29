@@ -159,7 +159,9 @@ client.on(Events.InteractionCreate, async (interaction) => {//"interactionCreate
       (notifType === "delivered" && buttonId === "confirm") ||
       (buttonId === "editInfo" || buttonId === "editRemarks") ||
       (buttonId === "surcharge" || buttonId === "remarks");
-    if (!opensModal) {
+    if (notifType === "new" && buttonId === "accept") {
+      await interaction.deferUpdate();
+    } else if (!opensModal) {
       await interaction.deferReply();
     }
 
