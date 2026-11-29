@@ -62,7 +62,7 @@ _added <@&${'1567700287152717924'}>s to the thread._`,
                 orderId: orderId,
                 data: {
                     timestamp: Math.floor(Date.now() / 1000),
-                    carrier: carrier,
+                    carrier: carrier.username,
                     threadId: orderThread.id,
                     info: {},
                 }
