@@ -82,7 +82,7 @@ _added <@&${'1567700287152717924'}>s to the thread._`,
             sendMessage(channel, res, title, message, color, buttons);
         },
         "update_boughtOrDone" : () => {
-            title = "Order Update: Oroder Bought/Errand Accomplished";
+            title = "Order Update: Order Bought/Errand Accomplished";
             message = "Press the button below once you have bought the order or accomplished the errand.";
             buttons = [
                 // Id, Label, Style, Disabled
