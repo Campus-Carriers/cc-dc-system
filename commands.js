@@ -37,8 +37,8 @@ export function commands(channel, res, orderId, notifType, info, client) {
             let carrier = await client.users.fetch(info.carrierId);
 
             // Send Interaction Notif
-            console.log(`Carrier @${carrier} is on the way`);
-            channel.send(`Errand ✅ Accepted by ${carrier}`);
+            console.log(`Carrier ${carrier} is on the way`);
+            message.reply(`Errand ✅ Accepted by ${carrier}`);
 
             // Disable Button/s
             message.edit({
@@ -47,7 +47,7 @@ export function commands(channel, res, orderId, notifType, info, client) {
 
             // Create Private Thread with Carrier and EBs
             const orderThread = await channel.threads.create({
-                                name: `Order ${orderId} - ${carrier}`,
+                                name: `Order ${orderId} - ${carrier.displayName}`,
                                 type: ChannelType.PrivateThread,
             });
             orderThread.send({
